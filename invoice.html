@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invoice - ShopUs</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f9f9f9;
+    }
+    .invoice-box {
+      max-width: 800px;
+      margin: auto;
+      background: #fff;
+      padding: 30px;
+      border: 1px solid #eee;
+      box-shadow: 0 0 10px rgba(0,0,0,0.15);
+    }
+    .invoice-header {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+    .company-details {
+      text-align: right;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+    }
+    table, th, td {
+      border: 1px solid #ddd;
+      padding: 10px;
+      text-align: center;
+    }
+    th {
+      background: #f2f2f2;
+    }
+    .total {
+      text-align: right;
+      font-weight: bold;
+    }
+    .btn-download {
+      display: block;
+      width: 200px;
+      margin: 20px auto;
+      background: #007bff;
+      color: white;
+      border: none;
+      padding: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    .btn-download:hover {
+      background: #0056b3;
+    }
+  </style>
+</head>
+<body>
+  <div class="invoice-box" id="invoiceContent">
+    <div class="invoice-header">
+      <div class="company-logo">
+        <h2>Invoice ShopUs</h2>
+        <p>123 Fashion Street,<br> Mumbai, India</p>
+      </div>
+      <div class="company-details">
+        <p><b>Invoice #</b> <span id="invoiceNumber"></span></p>
+        <p><b>Date:</b> <span id="invoiceDate"></span></p>
+      </div>
+    </div>
+
+    <h4>Bill To:</h4>
+    <p id="customerName">N/A</p>
+    <p id="customerEmail">N/A</p>
+    <p id="customerPhone">N/A</p>
+    <p id="customerAddress">N/A</p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Price (Rs)</th>
+        </tr>
+      </thead>
+      <tbody id="invoiceItems"></tbody>
+    </table>
+
+    <h3 class="total">Total: Rs<span id="invoiceTotal"></span></h3>
+  </div>
+
+  <button class="btn-download" onclick="downloadPDF()">📥 Download Invoice</button>
+
+  <script>
+    // Load cart from localStorage
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    let invoiceItems = document.getElementById("invoiceItems");
+    let invoiceTotal = document.getElementById("invoiceTotal");
+    let invoiceDate = document.getElementById("invoiceDate");
+    let invoiceNumber = document.getElementById("invoiceNumber");
+
+    let total = 0;
+    cart.forEach(item => {
+      let row = `<tr>
+                  <td>${item.name}</td>
+                  <td>${item.price}</td>
+                </tr>`;
+      invoiceItems.innerHTML += row;
+      total += parseInt(item.price);
+    });
+
+    invoiceTotal.textContent = total;
+    invoiceDate.textContent = new Date().toLocaleDateString();
+    invoiceNumber.textContent = Math.floor(100000 + Math.random() * 900000);
+
+    // Always define a customer, even if empty
+    let customer = JSON.parse(localStorage.getItem("customer")) || {
+      name: "N/A",
+      email: "N/A",
+      phone: "N/A",
+      address: "N/A"
+    };
+
+    document.getElementById("customerName").textContent = customer.name;
+    document.getElementById("customerEmail").textContent = customer.email;
+    document.getElementById("customerPhone").textContent = customer.phone;
+    document.getElementById("customerAddress").textContent = customer.address;
+
+    // PDF Download
+    function downloadPDF() {
+      const { jsPDF } = window.jspdf;
+      const doc = new jsPDF();
+
+      // Shop Name
+      doc.setFontSize(18);
+      doc.text(" ShopUs - Invoice", 10, 15);
+
+      // Invoice Details
+      doc.setFontSize(12);
+      doc.text("Invoice #: " + invoiceNumber.textContent, 10, 30);
+      doc.text("Date: " + invoiceDate.textContent, 10, 38);
+
+      // Customer Details
+      let y = 50;
+      doc.text("Bill To:", 10, y);
+      doc.text("Name : " + customer.name, 20, y + 10);
+      doc.text("Email : " + customer.email, 20, y + 20);
+      doc.text("Phone No : " + customer.phone, 20, y + 30);
+      doc.text("Address : " + customer.address, 20, y + 40);
+
+      // Products Table
+      const tableData = cart.map(item => [item.name, "Rs" + item.price]);
+      doc.autoTable({
+        startY: y + 45,
+        head: [["Item", "Price"]],
+        body: tableData,
+        theme: "grid"
+      });
+
+      // Total
+      let finalY = doc.lastAutoTable.finalY || y + 60;
+      doc.setFontSize(14);
+      doc.text("Total: Rs" + total, 14, finalY + 10);
+
+      // Footer
+      let pageHeight = doc.internal.pageSize.height;
+      doc.setFontSize(12);
+      doc.setTextColor(100);
+      doc.text(" Thank you for shopping with us! ", doc.internal.pageSize.width / 2, pageHeight - 20, { align: "center" });
+
+      // Save PDF
+      doc.save("invoice.pdf");
+
+      // Empty storage
+      localStorage.removeItem("cart");
+      localStorage.removeItem("customer");
+    }
+  </script>
+</body>
+</html>

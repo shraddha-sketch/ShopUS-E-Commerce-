@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopUs - Shop</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">ShopUs</a>
+      <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+          <li class="nav-item">
+            <a class="nav-link" href="cart.html"><i class="bi bi-cart-fill"></i> Cart (<span
+                id="cartCount">0</span>)</a>
+          </li>
+          <!-- 🌙 Dark Mode Button -->
+          <button id="darkModeBtn" class="btn btn-sm btn-outline-light ms-2">🌙 Dark</button>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Shop Banner -->
+  <section class="hero-banner text-center">
+    <div class="container">
+      <h1 class="fw-bold display-5">Our Latest Products</h1>
+      <p class="lead">Trendy fashion for everyone</p> 
+    </div>
+  </section>
+
+  <!-- Search Bar -->
+  <section class="container py-4">
+    <div class="row justify-content-center">
+      <div class="col-md-6">
+        <input type="text" id="searchBar" class="form-control"
+          placeholder="Search for dresses, bags, watches, shoes...">
+      </div>
+    </div>
+  </section>
+
++
+  <!-- Products Grid -->
+  <section class="container py-5">
+    <div class="row g-4">
+      
+      <!-- Card 1 -->
+    <div class="col-md-3 col-sm-6 product-card" data-category="Dresse">
+      <div class="card h-100">
+        <img src="images/Dresse.avif" class="card-img-top" alt="Dresse">
+        <div class="card-body text-center">
+          <h5 class="card-title">Dress</h5>
+          <p class="card-text">Comfortable cotton Dresse.</p>
+          <p class="fw-bold">₹499</p>
+          <button class="btn btn-success add-to-cart" data-name="Dresses" data-price="499">Add to Cart</button>
+        </div>
+      </div>
+    </div>
+      <!-- Card 2 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Dresse">
+        <div class="card h-100">
+          <img src="images/Blue dresses.webp" class="card-img-top" alt="Product 2">
+          <div class="card-body text-center">
+            <h5 class="card-title">Blue Dresse</h5>
+            <p class="card-text">Stylish blue traditional Dresse.</p>
+            <p class="fw-bold">₹1299</p>
+            <button class="btn btn-success add-to-cart" data-name="Blue Dresse" data-price="1299">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Dresse">
+        <div class="card h-100">
+          <img src="images/PeachSilk dresse.jfif" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Slik Dresse</h5>
+            <p class="card-text">Comfortable and stylish Slik Dresse.</p>
+            <p class="fw-bold">₹1000</p>
+            <button class="btn btn-success add-to-cart" data-name="Slik Dresse" data-price="1000">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Dresse">
+        <div class="card h-100">
+          <img src="images/Wedding Dress.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Wedding Dresse</h5>
+            <p class="card-text"> you shine, creating a look that is both beautiful and unforgettable.</p>
+            <p class="fw-bold">₹1350</p>
+            <button class="btn btn-success add-to-cart" data-name="Wedding Dresse" data-price="370">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Dresse">
+        <div class="card h-100">
+          <img src="images/nurelle-silver-kalidaar.jpeg" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Nurelle Silver Kalidaar Dresse</h5>
+            <p class="card-text">This is more than a dress; it's a vision of pure couture.</p>
+            <p class="fw-bold">₹2000</p>
+            <button class="btn btn-success add-to-cart" data-name="Nurelle Silver Kalidaar" data-price="2000">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Bags">
+        <div class="card h-100">
+          <img src="images/Solder bag.jpg" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Sholder bag</h5>
+            <p class="card-text">you have a piece that's as practical as it is beautiful.</p>
+            <p class="fw-bold">₹500</p>
+            <button class="btn btn-success add-to-cart" data-name="Sholder bag" data-price="500">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 7 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Bags">
+        <div class="card h-100">
+          <img src="images/leather bag.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">leather bag</h5>
+            <p class="card-text">designed to be your go-to accessory for every occasion.</p>
+            <p class="fw-bold">₹1559</p>
+            <button class="btn btn-success add-to-cart" data-name="leather bag" data-price="1559">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 8 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Bags">
+        <div class="card h-100">
+          <img src="images/functional  hand bag.jpeg" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">functional hand bag</h5>
+            <p class="card-text"> keeping everything you need right at your fingertips without sacrificing an ounce of
+              elegance.</p>
+            <p class="fw-bold">₹699</p>
+            <button class="btn btn-success add-to-cart" data-name="functional hand bag" data-price="699">Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 9 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Bags">
+        <div class="card h-100">
+          <img src="images/cotton bag.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">cotton bag</h5>
+            <p class="card-text">You've made a great choice for both your style and the planet</p>
+            <p class="fw-bold">₹777</p>
+            <button class="btn btn-success add-to-cart" data-name="cotton bag" data-price="777">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 10 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Bags">
+        <div class="card h-100">
+          <img src="images/fine-design bag.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">fine-design bag</h5>
+            <p class="card-text"> This fine-design bag is a testament to impeccable craftsmanship, with every detail
+              meticulously considered.</p>
+            <p class="fw-bold">₹899</p>
+            <button class="btn btn-success add-to-cart" data-name="fine-design bag" data-price="899">Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 11 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Shoes">
+        <div class="card h-100">
+          <img src="images/shozie style shoes.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">shozie style shoes</h5>
+            <p class="card-text">These "Shozie" style shoes are the ultimate fusion of comfort and casual cool.</p>
+            <p class="fw-bold">₹2000</p>
+            <button class="btn btn-success add-to-cart" data-name="shozie style shoes" data-price="2000">Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 12 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Shoes">
+        <div class="card h-100">
+          <img src="images/Mesh Casual Shoes.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Mesh Casual Shoes </h5>
+            <p class="card-text">You’ve chosen the perfect pair for your everyday adventures!</p>
+            <p class="fw-bold">₹580</p>
+            <button class="btn btn-success add-to-cart" data-name="Mesh Casual Shoes " data-price="580">Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 13 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Shoes">
+        <div class="card h-100">
+          <img src="images/sneakers.jpg" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Sneakers</h5>
+            <p class="card-text">Comfortable and stylish sneakers.</p>
+            <p class="fw-bold">₹1999</p>
+            <button class="btn btn-success add-to-cart" data-name="Sneakers" data-price="1999">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 14 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Shoes">
+        <div class="card h-100">
+          <img src="images/Moxxy Sneakers.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Moxxy Sneakers</h5>
+            <p class="card-text">hese Moxxy sneakers are designed to be your go-to for all-day comfort, with a
+              supportive chunky sole and a clean, versatile look that pairs with anything.</p>
+            <p class="fw-bold">₹2999</p>
+            <button class="btn btn-success add-to-cart" data-name="Moxxy Sneakers" data-price="2999">Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 15 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Shoes">
+        <div class="card h-100">
+          <img src="images/Casual Women Sneakers.jpg" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Casual Women Sneakers </h5>
+            <p class="card-text"> while the chic color-block details ensure you're always on trend.</p>
+            <p class="fw-bold">₹699</p>
+            <button class="btn btn-success add-to-cart" data-name="Casual Women Sneakers " data-price="699">Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 16 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Watches">
+        <div class="card h-100">
+          <img src="images/Rolex watche.avif" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Rolex Watch</h5>
+            <p class="card-text">Acknowledge the luxury and timelessness associated with the Rolex brand.</p>
+            <p class="fw-bold">₹599</p>
+            <button class="btn btn-success add-to-cart" data-name="Sneakers" data-price="599">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 17 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Watches">
+        <div class="card h-100">
+          <img src="images/FROZIL Analog.jpg" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">FROZIL Analog</h5>
+            <p class="card-text">Get ready to accessorize with a watch that's full of personality! </p>
+            <p class="fw-bold">₹730</p>
+            <button class="btn btn-success add-to-cart" data-name="FROZIL Analog" data-price="730">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 18 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Watches">
+        <div class="card h-100">
+          <img src="images/Vacheron gold watch.jfif" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">vacheron gold watch</h5>
+            <p class="card-text">: Vacheron Constantin is one of the "Holy Trinity" of Swiss watchmaking, with an
+              uninterrupted history since 1755.</p>
+            <p class="fw-bold">₹999</p>
+            <button class="btn btn-success add-to-cart" data-name="vacheron gold watch" data-price="999">Add to
+              Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 19 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Watches">
+        <div class="card h-100">
+          <img src="images/alric watch.webp" class="card-img-top" alt="Product 3">
+          <div class="card-body text-center">
+            <h5 class="card-title">Alric Watch</h5>
+            <p class="card-text"> Words like "masterpiece," "legacy," "haute horlogerie," and "timeless" will be used to
+              match the product's high-end status.</p>
+            <p class="fw-bold">₹2999</p>
+            <button class="btn btn-success add-to-cart" data-name="Alric Watch" data-price="2999">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+      <!-- Card 20 -->
+      <div class="col-md-3 col-sm-6 product-card" data-category="Watches">
+        <div class="card h-100">
+          <img src="images/Smart Watch.avif" class="card-img-top" alt="Product 4">
+          <div class="card-body text-center">
+            <h5 class="card-title">Smart Watch</h5>
+            <p class="card-text">Track fitness and notifications.</p>
+            <p class="fw-bold">₹2499</p>
+            <button class="btn btn-success add-to-cart" data-name="Smart Watch" data-price="2499">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-light py-5">
+    <div class="container text-center">
+      <p>© 2025 ShopUs. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Your new JS file -->
+  <script src="shop.js"></script>
+  <script>
+document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const category = params.get('category'); // e.g. "Bags"
+
+  if (category) {
+    document.querySelectorAll('.product-card').forEach(card => {
+      card.style.display = card.dataset.category === category ? 'block' : 'none';
+    });
+  }
+});
+</script>
+</body>
+
+</html>

@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ShopUs- Home</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+
+
+  <style>
+  html {
+    scroll-behavior: smooth;
+  }
+</style>
+
+</head>
+<body>
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark">
+  <div class="container">
+    <a class="navbar-brand fw-bold" href="index.html">ShopUs</a>
+    <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+        <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+        <li class="nav-item">
+          <a class="nav-link" href="cart.html"><i class="bi bi-cart-fill"></i> Cart (<span id="cartCount">0</span>)</a>
+        </li>
+       
+        
+
+
+     <!-- 🌙 Dark Mode Button -->
+      <button id="darkModeBtn" class="btn btn-sm btn-outline-light ms-2">🌙 Dark</button>
+    </div>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+
+<!-- Hero Banner -->
+<section class="hero-banner text-center">
+  <img src="https://d1csarkz8obe9u.cloudfront.net/posterpreviews/summer-fashion-sale-banner-design-template-62077c541db2b288dbccd6d9d1c9af3d_screen.jpg?ts=1649932911" class="img-fluid w-100" alt="Sale Banner">
+  <div class="hero-content">
+    <h1 class="fw-bold display-4">Up to 70% OFF</h1>
+    <p class="lead">Fashion Collection Summer Sale</p>
+    <a href="shop.html" class="btn btn-warning btn-lg">Shop Now</a>
+  </div>
+</section>
+
+
+
+<!-- Categories -->
+<!--<section class="container mt-4">
+  <h2 class="text-center mb-4">
+  <div class="container my-5">
+  <h2 class="mb-4">Shop by Category</h2>
+  <div class="row justify-content-center">
+  
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card h-100 text-center">
+      <div class="p-4 border category-box text-center" onclick="selectCategory('Dresses')">
+        <img src="https://assets.myntassets.com/dpr_1.5,q_30,w_400,c_limit,fl_progressive/assets/images/2024/OCTOBER/21/6yluxQL3_d01b23632c1c409ba30c65d6ecb9ca15.jpg" class="img-fluid rounded mb-2" alt="Dresses">
+        <h5>Dresses</h5>
+      </div>
+    </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card h-100 text-center">
+      <div class="p-4 border category-box text-center" onclick="selectCategory('Bags')">
+      <img src="https://m.media-amazon.com/images/I/71OSaUvakkL._AC_SY395_.jpg" class="img-fluid rounded mb-2" alt="Bags">
+        <h5>Bags</h5>
+      </div>
+    </div>
+    </div>
+  
+
+    <div class="col-md-3 col-sm-6 mb-3">
+  <div class="card h-100 text-center">
+      <div class="p-4 border category-box text-center" onclick="selectCategory('Watches')">
+        <img src="https://images.meesho.com/images/products/424870736/51aji_512.webp?width=512" class="img-fluid rounded mb-2" alt="Watches">
+        <h5>Watches</h5>
+      </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="card h-100 text-center">
+      <div class="p-4 border category-box text-center" onclick="selectCategory('Shoes')">
+        <img src="https://fausto.in/cdn/shop/files/FST_FJDWC-7008_SKY_0_400x.jpg?v=1694239131" class="img-fluid rounded mb-2" alt="Shoes">
+        <h5>Shoes</h5>
+      </div>
+    </div>
+  </div>
+  </div>
+</div>
+</section> -->
+
+<!-- Categories Section -->
+<section class="py-5 bg-light category_section">
+  <div class="container">
+    <h2 class="text-center mb-4">Shop by Category</h2>
+    <div class="row g-4">
+      
+      <!-- Category_Boxes -->
+      <div class="col-md-3 Category_Boxes">
+        <div class="p-4 border category-box text-center" onclick="selectCategory('Dresse')">
+          <img src="images/category dress.webp" class="img-fluid rounded mb-2" alt="Dresses">
+          <h5>Dresses</h5>
+        </div>
+      </div>
+
+      <div class="col-md-3 Category_Boxes">
+        <div class="p-4 border category-box text-center" onclick="selectCategory('Bags')">
+          <img src="images/category bags.webp" class="img-fluid rounded mb-2" alt="Bags">
+          <h5>Bags</h5>
+        </div>
+      </div>
+
+      <div class="col-md-3 Category_Boxes">
+        <div class="p-4 border category-box text-center" onclick="selectCategory('Watches')">
+          <img src="images/category watches.jpg" class="img-fluid rounded mb-2" alt="Watches">
+          <h5>Watches</h5>
+        </div>
+      </div>
+
+      <div class="col-md-3 Category_Boxes">
+        <div class="p-4 border category-box text-center" onclick="selectCategory('Shoes')">
+          <img src="images/category .shoes.webp" class="img-fluid rounded mb-2" alt="Shoes">
+          <h5>Shoes</h5>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+   
+
+<!-- Featured Products -->
+<section class="container py-5">
+  <h2 class="text-center mb-4">Featured Products</h2>
+  <div class="row g-4" id="featuredProducts"></div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-light py-5">
+  <div class="container text-center">
+    <p>© 2025 Cartoon. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+    document.getElementById("darkModeBtn").addEventListener("click", function() {
+      document.body.classList.toggle("dark-mode");
+    });
+
+    // Dark mode styles
+    const style = document.createElement("style");
+    style.innerHTML = `
+      .dark-mode {
+        background: #121212;
+        color: #eee;
+      }
+      .dark-mode .card {
+        background: #1e1e1e;
+        color: #fff;
+      }
+      .dark-mode footer {
+        background: #000;
+      }
+    `;
+    document.head.appendChild(style);
+  </script>
+
+  
+  <!-- <script>
+  document.getElementById("searchForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+    let query = document.getElementById("searchInput").value.trim();
+
+    if (query) {
+      localStorage.setItem("searchQuery", query);
+    } else {
+      localStorage.removeItem("searchQuery"); // if empty, clear it
+    }
+    window.location.href = "shop.html";
+  });
+</script> -->
+
+
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+<script src="shop.js"></script>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    loadCart();
+    displayFeaturedProducts();
+  });
+</script>
+
+
+<script>
+function selectCategory(cat) {
+    window.location.href = `shop.html?category=${encodeURIComponent(cat)}`;
+}
+</script>
+
+
+
+
+<script>
+
+// 🔍 Search Filter
+document.addEventListener("DOMContentLoaded", function () {
+  let searchQuery = localStorage.getItem("searchQuery");
+  let products = document.querySelectorAll(".card");
+
+  if (searchQuery && searchQuery.trim() !== "") {
+    searchQuery = searchQuery.toLowerCase();
+    products.forEach(product => {
+      let name = product.querySelector(".card-title").textContent.toLowerCase();
+      let parentCol = product.closest(".col-md-3"); // get the column wrapper
+      if (!name.includes(searchQuery)) {
+        parentCol.style.display = "none";  // hide whole column
+      } else {
+        parentCol.style.display = "block"; // ensure match is visible
+      }
+    });
+  } else {
+    console.log("no products");
+  }
+
+  localStorage.removeItem("searchQuery");
+});
+
+
+// 🏷️ Shop page category filter (future use)
+document.addEventListener("DOMContentLoaded", () => {
+  loadCart();
+  const selectedCategory = localStorage.getItem("selectedCategory");
+  if (selectedCategory) {
+    displayProducts("shopProducts", selectedCategory);
+    localStorage.removeItem("selectedCategory");
+  } else {
+    displayProducts("shopProducts");
+  }
+});
+
+// Dummy functions to prevent errors if not defined
+function loadCart() {
+  console.log("loadCart() called");
+}
+function displayProducts(containerId, category) {
+  console.log("displayProducts() called for:", category || "all");
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  let selectedCategory = localStorage.getItem("selectedCategory");
+  let searchQuery = localStorage.getItem("searchQuery");
+
+  let products = document.querySelectorAll(".product-card");
+
+  products.forEach(product => {
+    let category = product.getAttribute("data-category");
+    let title = product.querySelector(".card-title").textContent.toLowerCase();
+
+    let matchCategory = !selectedCategory || category === selectedCategory;
+    let matchSearch = !searchQuery || title.includes(searchQuery.toLowerCase());
+
+    if (matchCategory && matchSearch) {
+      product.style.display = "block"; // show
+    } else {
+      product.style.display = "none"; // hide
+    }
+  });
+
+  // Clear filters after loading (optional)
+  localStorage.removeItem("selectedCategory");
+  localStorage.removeItem("searchQuery");
+});
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function updateCartCount() {
+  document.getElementById("cartCount").textContent = cart.length;
+}
+
+
+document.addEventListener("DOMContentLoaded", function() {
+  let selectedCategory = localStorage.getItem("selectedCategory");
+  let products = document.querySelectorAll(".product-card");
+
+  if (selectedCategory) {
+    products.forEach(product => {
+      let category = product.getAttribute("data-category");
+      if (category === selectedCategory) {
+        product.style.display = "block"; // show
+      } else {
+        product.style.display = "none"; // hide
+      }
+    });
+    
+  }
+});
+
+</script>
+
+
+
+
+
+
+
+</body>
+</html>
